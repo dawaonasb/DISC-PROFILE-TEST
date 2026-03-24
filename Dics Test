@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DISC Test</title>
+
+<style>
+body {font-family: Arial; background:#f4f6f9; margin:0;}
+.container {max-width:900px; margin:auto; padding:20px;}
+.card {background:white; padding:20px; border-radius:12px; margin-bottom:20px;}
+h2 {text-align:center;}
+.question {margin-bottom:20px;}
+button {
+  width:100%;
+  padding:15px;
+  font-size:18px;
+  border:none;
+  background:#2b7cff;
+  color:white;
+  border-radius:8px;
+}
+.result {margin-top:20px; padding:20px; border-radius:10px;}
+.D {background:#ffe5e5;}
+.I {background:#fff4d6;}
+.S {background:#e6fff2;}
+.C {background:#e6f0ff;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+<h2>اختبار DISC للشخصية</h2>
+<p>اختر الإجابة الأقرب لك في كل سؤال</p>
+</div>
+
+<form id="quiz"></form>
+
+<div class="card">
+<button onclick="calculate()">عرض النتيجة</button>
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const questions = [
+["متحفظ","مؤثر","حذر","معبر"],
+["ريادي","دقيق","متحمس","قنوع"],
+["مضحي","نشيط","جريء","مدقق"],
+["مجادل","شكاك","متردد","متغير"],
+["يحترم","منطلق","صبور","شجاع"],
+["مقنع","مستقل","منطقي","لطيف"],
+["حذر","هادئ","حاسم","مرح"],
+["محبوب","واثق","مثالي","كريم"],
+["مبهج","خجول","هادئ","عنيد"],
+["منظم","متفائل","مثابر","متكيف"],
+["قاسي","متواضع","ودود","ثرثار"],
+["ودود","ملاحظ","مرح","قوي"],
+["اجتماعي","مغامر","منضبط","متأني"],
+["متحفظ","ثابت","عنيف","جذاب"],
+["حماسي","تحليلي","متعاطف","مصمم"],
+["مسيطر","مندفع","بطيء","ناقد"],
+["ثابت","قوي","نشيط","هادئ"],
+["مؤثر","لطيف","مستقل","منظم"],
+["مثالي","محبوب","ودود","صريح"],
+["غير صبور","جاد","مماطل","عاطفي"],
+["منافس","عفوي","وفي","حذر"],
+["مضحي","مجامِل","مقنع","شجاع"],
+["يعتمد","متقلب","عقلاني","عنيد"],
+["متسامح","تقليدي","محفز","موجه"]
+];
+
+const types = [
+["S","I","C","I"],
+["D","C","I","S"],
+["S","I","D","C"],
+["D","C","S","I"],
+["S","I","S","D"],
+["I","D","C","S"],
+["C","S","D","I"],
+["I","D","C","S"],
+["I","S","S","D"],
+["C","I","D","S"],
+["D","S","I","I"],
+["S","C","I","D"],
+["I","D","C","S"],
+["S","S","D","I"],
+["I","C","S","D"],
+["D","I","S","C"],
+["S","D","I","S"],
+["I","S","D","C"],
+["C","I","S","D"],
+["D","C","S","I"],
+["D","I","S","C"],
+["S","I","I","D"],
+["S","I","C","D"],
+["S","C","I","D"]
+];
+
+const form = document.getElementById("quiz");
+
+questions.forEach((q,i)=>{
+  let div = document.createElement("div");
+  div.className = "card question";
+  div.innerHTML = `<b>سؤال ${i+1}</b><br><br>`;
+  
+  q.forEach((opt,j)=>{
+    div.innerHTML += `
+    <label>
+      <input type="radio" name="q${i}" value="${types[i][j]}"> ${opt}
+    </label><br>`;
+  });
+
+  form.appendChild(div);
+});
+
+function calculate(){
+
+let scores = {D:0,I:0,S:0,C:0};
+
+questions.forEach((q,i)=>{
+  let selected = document.querySelector(`input[name="q${i}"]:checked`);
+  if(selected){
+    scores[selected.value]++;
+  }
+});
+
+let max = Object.keys(scores).reduce((a,b)=> scores[a]>scores[b]?a:b);
+
+const resultBox = document.getElementById("result");
+
+const content = {
+
+D: `<div class="card result D">
+🔥 <b>شخصيتك: قيادي (D)</b><br><br>
+✔ سريع وحاسم<br>
+✔ تركز على النتائج<br><br>
+💼 في البيع:<br>
+ممتاز في إغلاق الصفقات<br><br>
+📈 تطويرك:<br>
+اسمع أكثر ولا تستعجل الطبيب
+</div>`,
+
+I: `<div class="card result I">
+🎤 <b>شخصيتك: اجتماعي (I)</b><br><br>
+✔ علاقات قوية<br>
+✔ مؤثر بالكلام<br><br>
+💼 في البيع:<br>
+ممتاز في كسب الأطباء<br><br>
+📈 تطويرك:<br>
+اختصر وركز على الهدف
+</div>`,
+
+S: `<div class="card result S">
+🤝 <b>شخصيتك: داعم (S)</b><br><br>
+✔ هادئ وصبور<br>
+✔ يبني ثقة<br><br>
+💼 في البيع:<br>
+علاقات طويلة<br><br>
+📈 تطويرك:<br>
+كن أكثر جرأة
+</div>`,
+
+C: `<div class="card result C">
+📊 <b>شخصيتك: تحليلي (C)</b><br><br>
+✔ دقيق ومنظم<br>
+✔ علمي<br><br>
+💼 في البيع:<br>
+قوي مع الأطباء العلميين<br><br>
+📈 تطويرك:<br>
+بسّط ولا تكثر تفاصيل
+</div>`
+};
+
+resultBox.innerHTML = content[max];
+
+window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+
+}
+
+</script>
+
+</body>
+</html>
